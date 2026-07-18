@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        
+        <title>Github Profile Viewer</title>
+
+        <style>
+            /*css */
+            body 
+            {
+                margin: 0; /*removes default spacing */
+                height: 100vh;
+                display: flex;
+                justify-content: center; /*center horizontally*/
+                align-items: center; /*center vertically*/
+
+                background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+                font-family: Arial, sans-serif;
+
+            }
+            .card
+            {
+                background: rgba(255, 255, 255, 0.1); /* Transparent white */
+                backdrop-filter: blur(15px); /* Glass effect */
+
+                padding: 40px;
+                width: 350px;
+
+                border-radius: 20px; /* Rounded corners */
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); /* Soft shadow */
+
+                text-align: center;
+                color: white;
+
+            }
+            input {
+                width: 70%; /*takes 70% of card*/
+                padding: 12px;
+
+                border-radius: 10px;
+                border: none;
+
+                outline: none;
+                font-size: 16px;
+
+                margin-bottom: 15px;
+            }
+            button {
+                padding: 12px 20px;
+
+                border-radius: 10px;
+                border: none;
+
+                background-color: #000303;
+                color: white;
+
+                font-size: 16px;
+                cursor: pointer;
+
+                transition: 0.3s;
+            }
+            .error 
+            {
+                color: #f8f7f7;
+                font-weight: bold;
+                margin-top: 15px;
+            }
+        </style>
+
+    </head>
+    
+    <body>
+        <div class="card">
+            <h1>Github Profile Viewer</h1>
+            <input type="text" id="username" placeholder="Enter GitHub Username">
+        
+        
+        
+        
+            <button onclick="searchUser()">Search</button>
+
+            <div id="profile"></div>
+
+        </div>
+        
+        
+
+
+
+
+        <script>
+            /* javascript */
+            function searchUser()
+            {
+
+                let username = document.getElementById("username").value;
+                let profileDiv = document.getElementById("profile");
+
+                profileDiv.innerHTML = "Loading...";
+
+                fetch("https://api.github.com/users/" + username)
+                .then(response => 
+                {
+                    if (!response.ok) 
+                    {
+                        throw new Error("User not found");
+                    }
+                    return response.json();
+                })
+                .then(data => 
+                {
+
+                    profileDiv.innerHTML = `
+                    <img src="${data.avatar_url}" width="100" style="border-radius: 50%;"><br><br>
+                    <strong>${data.name || data.login}</strong><br>
+                    ${data.bio ? data.bio : "No bio available"}<br><br>
+                    Followers: ${data.followers}<br>
+                    Public Repos: ${data.public_repos}
+                `;
+            
+            
+
+                })
+                .catch(error => 
+                {
+                    profileDiv.innerHTML = "<p class='error'>User not found</p>";
+                });
+        
+
+            }
+        </script>
+    </body>
+</html>
